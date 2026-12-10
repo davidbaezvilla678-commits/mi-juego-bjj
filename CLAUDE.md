@@ -14,7 +14,7 @@ App para que cada practicante construya su propio juego. Es para el alumno.
 Sin graduaciones, requisitos, rachas, metas de horas, porcentajes ni comparaciones. Ver si cumples o no hace daño, y las horas no miden el nivel. El tiempo disponible solo ajusta cuántas técnicas sugerir.
 
 ## Código
-React, TypeScript y Vite. `npm install`, `npm run dev`, `npm run build` (genera un solo HTML en `dist/`).
+React, TypeScript y Vite. `npm install`, `npm run dev`, `npm run build` (genera un solo HTML en `dist/`), `npm run deploy` (lo publica en GitHub Pages: https://davidbaezvilla678-commits.github.io/mi-juego-bjj/, rama `gh-pages`).
 
 - `src/techniques.ts`: estilos y biblioteca
 - `src/recommend.ts`: sugerencias y plan inicial
