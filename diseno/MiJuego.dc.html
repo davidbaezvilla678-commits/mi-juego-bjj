@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mi juego</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1d4ed8}a:hover{color:#1e3a8a}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 844px; box-sizing: border-box; background: #eef1f4; color: #16202b; font-family: Barlow, system-ui, sans-serif; display: flex; flex-direction: column">
+  <div style="flex: 1; padding: 24px 20px 20px; display: flex; flex-direction: column; gap: 12px">
+    <h1 style="margin: 0; font-family: 'Barlow Condensed', system-ui, sans-serif; font-size: 36px; line-height: 1.05">Mi juego</h1>
+    <div role="group" aria-label="Gi o No-Gi" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: #d8dee5; border-radius: 10px; padding: 4px">
+      <sc-for list="{{kits}}" as="k" hint-placeholder-count="3">
+        <button onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="{{k.style}}">{{k.label}}</button>
+      </sc-for>
+    </div>
+    <div style="background: #16202b; color: #ffffff; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 13px; font-weight: 600; color: #b9c6d6">Mi estilo · {{kitName}}</span>
+      <span style="font-family: 'Barlow Condensed', system-ui, sans-serif; font-size: 28px; font-weight: 700; line-height: 1.05">Lucha y transiciones</span>
+      <span style="font-size: 15px; line-height: 1.4; color: #dbe3ec">{{heroText}}</span>
+    </div>
+    <h2 style="margin: 8px 0 0; font-family: 'Barlow Condensed', system-ui, sans-serif; font-size: 22px; line-height: 1.1">En qué estoy trabajando</h2>
+    <sc-for list="{{focus}}" as="t" hint-placeholder-count="3">
+      <a href="Detalle.dc.html" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #16202b; background: #ffffff; border: 1px solid #d8dee5; border-radius: 10px; padding: 14px">
+        <span style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px">
+          <span style="display: flex; flex-direction: column">
+            <strong style="font-size: 17px; font-weight: 600">{{t.name}}</strong>
+            <span style="font-size: 13px; color: #5b6775">{{t.pos}}</span>
+          </span>
+          <span style="{{t.levelStyle}}">{{t.level}}</span>
+        </span>
+        <span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: #5b6775">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          {{t.next}}
+        </span>
+      </a>
+    </sc-for>
+    <a href="Biblioteca.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid #d8dee5; border-radius: 8px; font-weight: 600; font-size: 16px; text-decoration: none">Agregar desde la biblioteca</a>
+  </div>
+  <nav style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #ffffff; border-top: 1px solid #d8dee5">
+    <a href="MiJuego.dc.html" aria-current="page" style="display: flex; align-items: center; justify-content: center; min-height: 56px; font-weight: 600; font-size: 15px; text-decoration: none; color: #1d4ed8; border-top: 3px solid #1d4ed8">Mi juego</a>
+    <a href="Biblioteca.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 56px; font-weight: 600; font-size: 15px; text-decoration: none; color: #5b6775; border-top: 3px solid transparent">Biblioteca</a>
+    <a href="#" style="display: flex; align-items: center; justify-content: center; min-height: 56px; font-weight: 600; font-size: 15px; text-decoration: none; color: #5b6775; border-top: 3px solid transparent">Mi camino</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { kit: 'gi' }; }
+  renderVals() {
+    const kit = this.state.kit;
+    const seg = 'font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border: 0; border-radius: 7px; padding: 8px 4px; min-height: 44px; ';
+    const KITS = { gi: { label: 'Gi', color: '#1d4ed8' }, nogi: { label: 'No-Gi', color: '#c2410c' }, ambos: { label: 'Ambos', color: '#16202b' } };
+    const FOCUS = {
+      gi: [
+        { name: 'Collar drag', pos: 'De pie · Derribo', level: 'La drilleo', next: 'Si se para firme: single leg' },
+        { name: 'Toreando', pos: 'Pase de guardia', level: 'La conozco', next: 'Si se voltea: toma de espalda' },
+        { name: 'Estrangulación de reloj', pos: 'Tortuga · Sumisión', level: 'Sin marcar', next: 'Si rueda: crucifijo' },
+      ],
+      nogi: [
+        { name: 'Snap down y front headlock', pos: 'De pie · Control', level: 'La drilleo', next: 'Si da el cuello: guillotina' },
+        { name: 'Body lock pass', pos: 'Pase de guardia', level: 'La conozco', next: 'Si mete el codo: media guardia' },
+        { name: 'Mata león', pos: 'Espalda · Sumisión', level: 'Sin marcar', next: 'Si pela el brazo: short choke' },
+      ],
+      ambos: [
+        { name: 'Single leg', pos: 'De pie · Derribo', level: 'La drilleo', next: 'Si saca la pierna: double leg' },
+        { name: 'Knee cut', pos: 'Pase de guardia', level: 'Me sale en rolls', next: 'Si pone underhook: backstep' },
+        { name: 'Mata león', pos: 'Espalda · Sumisión', level: 'Sin marcar', next: 'Si pela el brazo: short choke' },
+      ],
+    };
+    const levelStyle = (l) => 'flex: none; font-size: 12px; font-weight: 600; border-radius: 99px; padding: 3px 10px; ' +
+      (l === 'Sin marcar' ? 'color: #5b6775; border: 1px solid #d8dee5;' : l === 'Me sale en rolls' || l === 'Es mía' ? 'color: #ffffff; background: #1d4ed8;' : 'color: #16202b; background: #e4ebfc;');
+    const HERO = {
+      gi: 'Con gi: derribos con agarre de solapa y manga, y estrangulaciones con la tela.',
+      nogi: 'Sin gi: snap downs, body lock y control de espalda sin agarres de tela.',
+      ambos: 'Técnicas que funcionan con y sin gi, para que tu juego sea uno solo.',
+    };
+    return {
+      kits: Object.keys(KITS).map((id) => {
+        const on = kit === id;
+        return { label: KITS[id].label, on: on ? 'true' : 'false', pick: () => this.setState({ kit: id }),
+          style: seg + (on ? 'background: ' + KITS[id].color + '; color: #ffffff;' : 'background: transparent; color: #16202b;') };
+      }),
+      kitName: KITS[kit].label,
+      heroText: HERO[kit],
+      focus: FOCUS[kit].map((t) => ({ ...t, levelStyle: levelStyle(t.level) })),
+    };
+  }
+}
+</script>
+</body>
+</html>

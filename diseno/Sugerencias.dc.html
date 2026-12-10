@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Sugerencias de juego</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1d4ed8}a:hover{color:#1e3a8a}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1200px; box-sizing: border-box; background: #eef1f4; color: #16202b; font-family: Barlow, system-ui, sans-serif; padding: 24px 20px; display: flex; flex-direction: column; gap: 14px">
+  <a href="Experiencia.dc.html" style="display: flex; align-items: center; gap: 4px; min-height: 44px; text-decoration: none; font-weight: 600; font-size: 15px">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    Atrás
+  </a>
+  <h1 style="margin: 0; font-family: 'Barlow Condensed', system-ui, sans-serif; font-size: 36px; line-height: 1.05">Juegos que podrían irte bien</h1>
+  <p style="margin: 0; font-size: 15px; line-height: 1.45; color: #5b6775">Son ideas para empezar, no reglas. Elige el que te llame.</p>
+  <sc-for list="{{styles}}" as="s" hint-placeholder-count="3">
+    <a href="MiJuego.dc.html" style="{{s.style}}">
+      <span style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+        <span style="font-family: 'Barlow Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 700">{{s.name}}</span>
+        <sc-if value="{{s.top}}" hint-placeholder-val="{{ false }}">
+          <span style="flex: none; font-size: 12px; font-weight: 600; color: #ffffff; background: #1d4ed8; border-radius: 99px; padding: 3px 10px">Más cerca de ti</span>
+        </sc-if>
+      </span>
+      <span style="font-size: 15px; line-height: 1.4">{{s.text}}</span>
+      <span style="display: flex; flex-direction: column; gap: 4px">
+        <sc-for list="{{s.reasons}}" as="r" hint-placeholder-count="2">
+          <span style="display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.4; color: #5b6775">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M5 12l5 5 9-10"></path></svg>
+            {{r}}
+          </span>
+        </sc-for>
+      </span>
+    </a>
+  </sc-for>
+  <h2 style="margin: 10px 0 0; font-family: 'Barlow Condensed', system-ui, sans-serif; font-size: 24px; line-height: 1.1">Lo que ya traes del judo</h2>
+  <p style="margin: 0; font-size: 14px; line-height: 1.45; color: #5b6775">Las marcamos como “La conozco”. Si alguna no, cámbiala con un toque.</p>
+  <div style="background: #ffffff; border: 1px solid #d8dee5; border-radius: 10px; padding: 4px 14px">
+    <sc-for list="{{known}}" as="k" hint-placeholder-count="5">
+      <div style="{{k.row}}">
+        <span style="display: flex; flex-direction: column">
+          <strong style="font-size: 15px; font-weight: 600">{{k.name}}</strong>
+          <span style="font-size: 13px; color: #5b6775">{{k.pos}}</span>
+        </span>
+        <span style="flex: none; font-size: 12px; font-weight: 600; background: #e4ebfc; color: #16202b; border-radius: 99px; padding: 4px 10px">La conozco</span>
+      </div>
+    </sc-for>
+  </div>
+  <a href="MiJuego.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 6px; background: #1d4ed8; color: #ffffff; border-radius: 8px; font-weight: 600; font-size: 16px; text-decoration: none">Empezar con Lucha y transiciones</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const card = 'display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #16202b; background: #ffffff; border-radius: 10px; padding: 16px; ';
+    const styles = [
+      { name: 'Lucha y transiciones', text: 'Derribas, te mueves y ganas las posiciones en el revuelo.', reasons: ['Tu judo ya te da derribos y equilibrio de pie', 'Te gusta estar arriba'], top: true },
+      { name: 'Presión desde arriba', text: 'Pasas con peso, controlas y finalizas sin prisa.', reasons: ['El control de kesa gatame se parece mucho', 'Funciona igual con gi y sin gi'], top: false },
+      { name: 'Espalda y estrangulaciones', text: 'Todo camino lleva a la espalda del rival.', reasons: ['Buscas estrangulaciones'], top: false },
+    ].map((s) => ({ ...s, style: card + (s.top ? 'border: 2px solid #1d4ed8;' : 'border: 2px solid #d8dee5;') }));
+    const known = [
+      { name: 'Osoto gari', pos: 'De pie · Derribo' },
+      { name: 'Uchi mata', pos: 'De pie · Derribo' },
+      { name: 'Seoi nage', pos: 'De pie · Derribo' },
+      { name: 'Control kesa gatame', pos: 'Control lateral · Control' },
+      { name: 'Juji gatame (armbar)', pos: 'Montada · Sumisión' },
+    ].map((k, i, all) => ({ ...k, row: 'display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0;' + (i < all.length - 1 ? ' border-bottom: 1px solid #d8dee5;' : '') }));
+    return { styles, known };
+  }
+}
+</script>
+</body>
+</html>

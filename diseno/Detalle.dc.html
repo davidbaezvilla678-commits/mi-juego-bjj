@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Técnica: hip bump</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1d4ed8}a:hover{color:#1e3a8a}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1200px; box-sizing: border-box; background: #eef1f4; color: #16202b; font-family: Barlow, system-ui, sans-serif; padding: 24px 20px 32px; display: flex; flex-direction: column; gap: 12px">
+  <a href="Biblioteca.dc.html" style="display: flex; align-items: center; gap: 4px; min-height: 44px; text-decoration: none; font-weight: 600; font-size: 15px">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    Biblioteca
+  </a>
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <span style="font-size: 14px; color: #5b6775">Guardia cerrada · Barrido</span>
+    <h1 style="margin: 0; font-family: 'Barlow Condensed', system-ui, sans-serif; font-size: 36px; line-height: 1.05">Hip bump</h1>
+    <span style="font-size: 14px; color: #5b6775">También: barrido de cadera, sit-up sweep</span>
+  </div>
+  <div style="background: #ffffff; border: 1px solid #d8dee5; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+    <div role="group" aria-label="Versión" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #eef1f4; border-radius: 8px; padding: 4px">
+      <sc-for list="{{kits}}" as="k" hint-placeholder-count="2">
+        <button onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="{{k.style}}">{{k.label}}</button>
+      </sc-for>
+    </div>
+    <span style="font-size: 15px; line-height: 1.45">{{grip}}</span>
+  </div>
+  <h2 style="margin: 8px 0 0; font-family: 'Barlow Condensed', system-ui, sans-serif; font-size: 22px; line-height: 1.1">¿Cómo la sientes?</h2>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+    <sc-for list="{{levels}}" as="l" hint-placeholder-count="4">
+      <button onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="{{l.style}}">{{l.label}}</button>
+    </sc-for>
+  </div>
+  <h2 style="margin: 8px 0 0; font-family: 'Barlow Condensed', system-ui, sans-serif; font-size: 22px; line-height: 1.1">Si el rival…</h2>
+  <div style="background: #ffffff; border: 1px solid #d8dee5; border-radius: 10px; padding: 2px 14px">
+    <sc-for list="{{chain}}" as="c" hint-placeholder-count="3">
+      <a href="Detalle.dc.html" style="{{c.row}}">
+        <span style="display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 14px; color: #5b6775">{{c.reaction}}</span>
+          <strong style="font-size: 16px; font-weight: 600; color: #16202b">{{c.to}}</strong>
+        </span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5b6775" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg>
+      </a>
+    </sc-for>
+  </div>
+  <span style="font-size: 14px; color: #5b6775">Llegas aquí desde: <a href="Detalle.dc.html">romper la postura en guardia cerrada</a></span>
+  <label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #5b6775; margin-top: 6px">
+    Mis detalles
+    <textarea rows="3" placeholder="Agarres, errores, lo que me funcionó" style="font: inherit; font-size: 16px; color: #16202b; background: #ffffff; border: 1px solid #d8dee5; border-radius: 8px; padding: 10px 12px; box-sizing: border-box; resize: vertical"></textarea>
+  </label>
+  <label style="display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px">
+    <input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #1d4ed8">
+    La estoy trabajando ahora
+  </label>
+  <span style="display: flex; gap: 8px; align-items: center; font-size: 13px; color: #5b6775; border-top: 1px solid #d8dee5; padding-top: 12px">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+    Revisión de un profesor: pendiente
+  </span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1200}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { kit: 'gi', level: 2 }; }
+  renderVals() {
+    const kit = this.state.kit;
+    const KITS = { gi: ['Con gi', '#1d4ed8'], nogi: ['Sin gi', '#c2410c'] };
+    const GRIP = {
+      gi: 'Abre la guardia cuando el rival se sienta derecho, apoya una mano atrás y sube con la cadera sobre su hombro. Puedes controlar su manga del brazo que queda libre.',
+      nogi: 'Igual mecánica. Sin manga, controla la muñeca o pasa el brazo por encima del hombro (overhook) para que no lo saque.',
+    };
+    const LEVELS = ['La conozco', 'La drilleo', 'Me sale en rolls', 'Es mía'];
+    const CHAIN = [
+      { reaction: 'Apoya la mano para no caer', to: 'Kimura sobre ese brazo' },
+      { reaction: 'Se defiende de la kimura bajando la cabeza', to: 'Guillotina' },
+      { reaction: 'Se echa hacia atrás', to: 'Triángulo o armbar' },
+    ];
+    return {
+      kits: Object.keys(KITS).map((id) => {
+        const on = kit === id;
+        return { label: KITS[id][0], on: on ? 'true' : 'false', pick: () => this.setState({ kit: id }),
+          style: 'font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border: 0; border-radius: 6px; padding: 8px; min-height: 44px; ' +
+            (on ? 'background: ' + KITS[id][1] + '; color: #ffffff;' : 'background: transparent; color: #16202b;') };
+      }),
+      grip: GRIP[kit],
+      levels: LEVELS.map((label, i) => {
+        const on = this.state.level === i + 1;
+        return { label, on: on ? 'true' : 'false', pick: () => this.setState({ level: on ? 0 : i + 1 }),
+          style: 'font: inherit; font-size: 15px; cursor: pointer; border-radius: 8px; padding: 10px; min-height: 48px; ' +
+            (on ? 'background: #1d4ed8; color: #ffffff; border: 1px solid #1d4ed8; font-weight: 600;' : 'background: #ffffff; color: #16202b; border: 1px solid #d8dee5;') };
+      }),
+      chain: CHAIN.map((c, i) => ({ ...c, row: 'display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; min-height: 44px; text-decoration: none;' + (i < CHAIN.length - 1 ? ' border-bottom: 1px solid #d8dee5;' : '') })),
+    };
+  }
+}
+</script>
+</body>
+</html>
